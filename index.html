@@ -112,7 +112,7 @@ groups.forEach(g=>{
   const id='p'+(document.querySelectorAll('.card').length);
   const c=document.createElement('article');c.className='card';
   const img=productImages[p[0]];
-  const imageHtml=img?`<img class="product-image" src="assets/${img}" alt="${p[0]}" loading="lazy">`:'';
+  const imageHtml=img?`<img class="product-image" src="${img}" alt="${p[0]}" loading="lazy">`:'';
   c.innerHTML=`${imageHtml}<div class="cardtop"><input class="check" type="checkbox" id="${id}" aria-label="${p[0]} auswählen"><label class="name" for="${id}">${p[0]}</label></div><p class="desc">${p[1]}</p><div class="bottom"><span class="price">${fmt(p[2])}</span><label class="qty">Menge <input type="number" min="1" max="99" value="1" disabled></label></div>`;
   const cb=c.querySelector('input[type=checkbox]'),qty=c.querySelector('input[type=number]');
   cb.addEventListener('change',()=>{c.classList.toggle('selected',cb.checked);qty.disabled=!cb.checked;update()});
